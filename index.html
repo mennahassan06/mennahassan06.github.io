@@ -8,6 +8,8 @@
     <title>Menna Hassan | Graphic Designer</title>
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 
         * {
             margin: 0;
@@ -461,7 +463,201 @@
 
         }
 
+
+
+        /* =========================================
+           EXPERIMENTAL EDITORIAL — 2026 REDESIGN
+           ========================================= */
+        :root {
+            --cream: #FFF7F2;
+            --ink: #282321;
+            --red: #E97862;
+            --lime: #F2C2B3;
+            --lilac: #F4E3DC;
+            --line: rgba(40,35,33,.18);
+        }
+        body { background:var(--cream); color:var(--ink); font-family:'Space Grotesk',Arial,sans-serif; }
+        a { -webkit-tap-highlight-color:transparent; }
+        header { position:relative; z-index:5; padding:22px 7%; background:var(--cream); border-bottom:1px solid var(--line); }
+        .logo { font-family:'Anton',sans-serif; font-size:30px; letter-spacing:1px; color:var(--red); }
+        nav { gap:clamp(14px,2.4vw,34px); }
+        nav a { font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+        nav a:hover { color:var(--red); opacity:1; }
+        .hero {
+            min-height: min(760px, calc(100vh - 76px));
+            padding: clamp(55px,7vw,92px) 7% 76px;
+            position:relative; overflow:hidden; border-bottom:1px solid var(--line);
+            display:grid; grid-template-columns:minmax(0,1.02fr) minmax(340px,.98fr);
+            align-items:center; gap:clamp(24px,5vw,76px);
+            isolation:isolate;
+        }
+        .hero:before {
+            content:''; position:absolute; width:min(39vw,500px); aspect-ratio:1;
+            right:9%; top:50%; transform:translateY(-46%);
+            background:var(--lime); border-radius:48% 52% 43% 57% / 55% 42% 58% 45%;
+            z-index:-1; opacity:.95;
+        }
+        .hero:after {
+            content:'MH  /  VISUAL DESIGN'; position:absolute; right:2.2%; bottom:28px;
+            font:10px 'IBM Plex Mono',monospace; letter-spacing:1.8px; color:var(--red);
+            writing-mode:vertical-rl;
+        }
+        .hero-copy { max-width:650px; position:relative; z-index:2; }
+        .hero-small {
+            display:inline-flex; align-items:center; justify-content:center;
+            padding:8px 14px; margin-bottom:27px; border:1px solid var(--ink);
+            color:var(--ink); font:500 11px 'IBM Plex Mono',monospace;
+            letter-spacing:1.2px; text-transform:uppercase; position:relative;
+            background:var(--cream);
+        }
+        .hero-small:before,.hero-small:after {
+            content:''; position:absolute; width:8px; height:8px; background:var(--lime);
+            border:1px solid var(--ink);
+        }
+        .hero-small:before { left:-4px; top:-4px; }
+        .hero-small:after { right:-4px; bottom:-4px; }
+        .hero h1 {
+            max-width:720px; margin:0 0 22px; color:var(--ink);
+            font:600 clamp(46px,6.1vw,86px)/.99 'Space Grotesk',sans-serif;
+            letter-spacing:-.075em; text-transform:none;
+        }
+        .hero h1 .hero-name {
+            display:inline; color:var(--red); font:700 1em/1 'Space Grotesk',sans-serif;
+            font-style:normal; letter-spacing:-.065em; text-transform:none; transform:none;
+            text-decoration:underline; text-decoration-color:var(--lime);
+            text-decoration-thickness:4px; text-underline-offset:8px;
+        }
+        .hero-role { display:block; margin-top:8px; font-weight:700; letter-spacing:-.065em; }
+        .hero-location { display:block; font-size:.62em; line-height:1.2; letter-spacing:-.045em; margin-top:7px; }
+        .hero-description {
+            max-width:475px; margin:0 0 28px; padding-left:16px;
+            border-left:3px solid var(--lime); color:#5b5a54;
+            font-size:clamp(14px,1.35vw,17px); line-height:1.7;
+        }
+        .hero-actions { display:flex; align-items:center; gap:13px; flex-wrap:wrap; }
+        .hero-button {
+            display:inline-flex; align-items:center; justify-content:center; gap:12px;
+            min-height:48px; padding:0 21px; border:1px solid var(--red); border-radius:999px;
+            text-decoration:none; font:600 12px 'IBM Plex Mono',monospace; letter-spacing:.2px;
+            transition:transform .25s,background .25s,color .25s;
+        }
+        .hero-button.primary { background:var(--red); color:var(--cream); box-shadow:4px 4px 0 var(--lime); }
+        .hero-button.secondary { color:var(--ink); background:transparent; border-color:var(--line); }
+        .hero-button:hover { transform:translateY(-3px); }
+        .hero-visual { position:relative; min-height:490px; display:flex; align-items:center; justify-content:center; z-index:1; }
+        .hero-portrait-frame {
+            position:relative; z-index:2; width:min(100%,440px); aspect-ratio:1; border-radius:50%;
+            overflow:hidden; display:flex; align-items:flex-start; justify-content:center;
+            background:var(--lime); border:10px solid var(--cream);
+            box-shadow:0 0 0 1px rgba(40,35,33,.16), 0 22px 48px rgba(40,35,33,.10);
+        }
+        .hero-portrait {
+            display:block; width:100%; height:100%; object-fit:cover; object-position:center 13%;
+            filter:none; transform:scale(1.06);
+        }
+        .hero-orbit { position:absolute; z-index:3; right:0; top:17%; width:104px; height:104px;
+            border:1px solid var(--red); border-radius:50%; display:grid; place-items:center;
+            background:var(--cream); color:var(--red); font:10px 'IBM Plex Mono',monospace;
+            letter-spacing:1px; text-align:center; transform:rotate(12deg); }
+        .hero-tag { position:absolute; z-index:4; left:0; bottom:18%; padding:10px 16px;
+            border-radius:999px; background:var(--red); color:var(--cream);
+            font:11px 'IBM Plex Mono',monospace; letter-spacing:.6px; box-shadow:4px 4px 0 var(--lime); }
+        .section,.work-section,.print-section,.more-section,.contact { padding:clamp(75px,9vw,125px) 7%; }
+        .section-title { font:clamp(42px,6vw,78px)/.95 'Anton',sans-serif; letter-spacing:-.02em; text-transform:uppercase; margin:14px 0 34px; }
+        #about { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(0,1.6fr); column-gap:8%; align-items:start; }
+        #about .section-label { grid-column:1; }
+        #about .section-title { grid-column:2; grid-row:1 / span 2; margin-top:0; }
+        #about .about-text { grid-column:2; max-width:680px; color:#4d4742; font-size:clamp(17px,1.8vw,22px); line-height:1.65; }
+        #skills { background:var(--cream); position:relative; }
+        #skills:before { content:""; display:block; width:76px; height:8px; background:var(--lime); margin-bottom:28px; }
+        #skills .section-label { color:var(--red); }
+        #skills .skills { grid-template-columns:repeat(3,1fr); gap:0; background:transparent; border:0; border-top:1px solid var(--line); margin-top:50px; }
+        #skills .skill { background:transparent; border-bottom:1px solid var(--line); padding:25px 18px 25px 0; font-size:clamp(15px,1.5vw,19px); font-weight:600; min-height:88px; }
+        #skills .skill:nth-child(3n+2), #skills .skill:nth-child(3n+3) { padding-left:20px; border-left:1px solid var(--line); }
+        #services .services { background:transparent; border:0; border-top:1px solid var(--line); grid-template-columns:repeat(2,1fr); gap:0 5%; }
+        #services .service { background:transparent; border-bottom:1px solid var(--line); padding:30px 0 36px; min-height:190px; }
+        #services .service:hover { background:transparent; }
+        .service-number { font:12px 'IBM Plex Mono',monospace; color:var(--red); margin-bottom:28px; }
+        .service h3 { font:clamp(23px,2.8vw,34px) 'Space Grotesk',sans-serif; letter-spacing:-1.5px; }
+        .service p { color:#5d554f; max-width:390px; line-height:1.65; }
+        .work-section { background:var(--lilac); color:var(--ink); }
+        .work-section .section-label { color:var(--red); }
+        .work-section .section-title { color:var(--ink); }
+        .project-link { margin-top:36px; }
+        .project-card { background:transparent; }
+        .project-image { background:#e8dfe8; border:1px solid rgba(23,23,23,.15); }
+        .project-image img { max-height:680px; max-width:100%; object-fit:contain; }
+        .project-details { border-color:rgba(23,23,23,.25); padding:24px 0 35px; }
+        .project-details h3 { font:clamp(25px,3vw,38px) 'Space Grotesk',sans-serif; letter-spacing:-1.5px; }
+        .project-details p { color:#494149; font:12px 'IBM Plex Mono',monospace; }
+        .view-project { color:var(--ink); border-color:var(--ink); font:11px 'IBM Plex Mono',monospace; text-transform:uppercase; }
+        .project-card:hover { transform:translateY(-3px); }
+        .print-section,.more-section { border-color:var(--line); }
+        .print-grid,.more-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+        .print-card,.more-card { background:transparent; color:var(--ink); min-width:0; }
+        .print-image,.more-image { aspect-ratio:4/5; background:#e4d9ce; }
+        .print-image img,.more-image img { object-fit:cover; }
+        .print-card:nth-child(even),.more-card:nth-child(even) { margin-top:42px; }
+        .print-details,.more-details { padding:17px 0 20px; border-color:var(--line); }
+        .print-details h3,.more-details h3 { font:600 19px 'Space Grotesk',sans-serif; letter-spacing:-.7px; }
+        .print-details p,.more-details p { color:#625a54; font:11px 'IBM Plex Mono',monospace; }
+        .print-view,.more-view { color:var(--red); border:0; font:11px 'IBM Plex Mono',monospace; text-transform:uppercase; }
+        .contact { background:var(--red); color:var(--cream); border:0; position:relative; overflow:hidden; }
+        .contact:after { content:'HELLO!'; position:absolute; right:-2%; bottom:-.24em; font:clamp(110px,22vw,300px)/.8 'Anton',sans-serif; color:rgba(23,23,23,.12); pointer-events:none; }
+        .contact > * { position:relative; z-index:1; }
+        .contact .section-label { color:var(--lime); }
+        .contact .section-title { font-size:clamp(65px,11vw,145px); max-width:900px; }
+        .contact-description { color:#FFF0E9; }
+        .contact-links a { color:var(--cream); border-color:var(--cream); font:12px 'IBM Plex Mono',monospace; text-transform:uppercase; }
+        .contact-links a:hover { color:var(--lime); border-color:var(--lime); opacity:1; }
+        footer { background:var(--ink); color:#c8b8b0; font:10px 'IBM Plex Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
+        :focus-visible { outline:3px solid var(--red); outline-offset:4px; }
+        @media (max-width:900px) {
+            .print-grid,.more-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            #about { grid-template-columns:1fr; }
+            #about .section-label,#about .section-title,#about .about-text { grid-column:1; grid-row:auto; }
+            #about .section-title { margin-top:16px; }
+        }
+        @media (max-width:700px) {
+            header { padding:18px 5%; align-items:flex-start; gap:18px; }
+            nav { justify-content:flex-end; flex-wrap:wrap; gap:10px 15px; }
+            nav a { font-size:9px; }
+            .hero { min-height:0; padding:58px 5% 65px; grid-template-columns:1fr; gap:8px; }
+            .hero-copy { max-width:100%; }
+            .hero h1 { font-size:clamp(48px,12vw,76px); }
+            .hero-description { max-width:520px; }
+            .hero-visual { min-height:390px; margin-top:12px; }
+            .hero-portrait-frame { width:min(82vw,390px); }
+            .hero-portrait { width:100%; height:100%; }
+            .hero:before { width:min(75vw,360px); right:50%; top:55%; transform:translate(50%,-50%); }
+            .hero-orbit { right:5%; top:12%; width:82px; height:82px; font-size:8px; }
+            .hero-tag { left:2%; bottom:13%; font-size:9px; }
+            .hero:after { right:3%; bottom:15px; font-size:7px; }
+            .section,.work-section,.print-section,.more-section,.contact { padding:75px 5%; }
+            #skills .skills { grid-template-columns:repeat(2,1fr); }
+            #skills .skill:nth-child(3n+2),#skills .skill:nth-child(3n+3) { padding-left:0; border-left:0; }
+            #skills .skill:nth-child(even) { padding-left:14px; border-left:1px solid var(--line); }
+            #services .services { grid-template-columns:1fr; }
+            .project-details { flex-direction:column; gap:14px; }
+            .print-grid,.more-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 13px; }
+            .print-card:nth-child(even),.more-card:nth-child(even) { margin-top:25px; }
+            .print-details,.more-details { padding:13px 0 16px; }
+            .print-details h3,.more-details h3 { font-size:16px; }
+            .print-details p,.more-details p { font-size:9px; }
+            .contact:after { font-size:38vw; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+        }
+
     </style>
+
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F97316'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23431407'%3EMH%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Menna Hassan is a graphic designer in Egypt. Explore her work in visual identity, social media design, print and presentations.">
+    <meta property="og:title" content="Menna Hassan | Graphic Designer">
+    <meta property="og:description" content="Visual identity, social media, print and presentation design.">
+    <meta property="og:image" content="sira-1.jpg">
 </head>
 
 <body>
@@ -471,7 +667,7 @@
     <header>
 
         <div class="logo">
-            MH.
+            MH
         </div>
 
         <nav>
@@ -490,22 +686,31 @@
     <!-- HERO -->
 
     <section class="hero">
-
-        <div class="hero-small">
-            Graphic Designer
+        <div class="hero-copy">
+            <div class="hero-small">HELLO THERE!</div>
+            <h1>
+                I'm <span class="hero-name">Menna Hassan,</span>
+                <span class="hero-role">Graphic Designer</span>
+                <span class="hero-location">Based in Egypt</span>
+            </h1>
+            <p class="hero-description">
+                I turn ideas into thoughtful visuals, creating designs that connect creativity with purpose.
+            </p>
+            <div class="hero-actions">
+                <a class="hero-button primary" href="#work">View My Work <span aria-hidden="true">↗</span></a>
+                <a class="hero-button secondary" href="#contact">Let's Connect</a>
+            </div>
         </div>
-
-        <h1>
-            Hi, I'm Menna.<br>
-            <span>I create visual ideas.</span>
-        </h1>
-
-        <p class="hero-description">
-            I'm a Graphic Designer and Mass Communication student
-            passionate about creating meaningful visual identities,
-            social media designs and creative visual content.
-        </p>
-
+        <div class="hero-visual" aria-label="Portrait of Menna Hassan">
+            <div class="hero-portrait-frame">
+                <img class="hero-portrait" src="menna-portrait.png" alt="Menna Hassan, Graphic Designer">
+            </div>
+            <div class="hero-glass">
+                <div class="status"><i></i>Open to new projects</div>
+                <p>Available for freelance work and collaborations in 2026.</p>
+                <a href="resume.html">View my resume ↗</a>
+            </div>
+        </div>
     </section>
 
 
@@ -518,15 +723,14 @@
         </div>
 
         <h2 class="section-title">
-            Designing ideas<br>
-            into visuals.
+            A little about<br>
+            who I am
         </h2>
 
         <p class="about-text">
-            I'm Menna Hassan, a Graphic Designer and Mass Communication
-            student passionate about creating visual identities,
-            social media designs and creative visual content.
-            I enjoy turning ideas into simple, clear and engaging designs.
+            I'm Menna Hassan, a Graphic Designer studying Public Relations and Advertising at the Faculty of Mass Communication, Menoufia University. I enjoy exploring
+            how ideas, strategy and visual creativity come together to create
+            clear and meaningful designs.
         </p>
 
     </section>
@@ -574,7 +778,7 @@
         </div>
 
         <h2 class="section-title">
-            How I can help.
+            How I can help
         </h2>
 
         <div class="services">
@@ -671,7 +875,7 @@
                 <div class="project-image">
 
                     <img
-                        src="STD.jpg"
+                        src="std.jpg"
                         alt="RALLY Menoufia Closing Day"
                     >
 
@@ -711,7 +915,7 @@
                 <div class="project-image">
 
                     <img
-                        src="sira 1.jpg"
+                        src="sira-1.jpg"
                         alt="SIRA — Egyptian Museum Campaign"
                     >
 
@@ -766,7 +970,7 @@
                 <div class="print-image">
 
                     <img
-                        src="love your self.jpg"
+                        src="love-your-self.jpg"
                         alt="Posters"
                     >
 
@@ -822,7 +1026,7 @@
                 <div class="print-image">
 
                     <img
-                        src="brochure 2.jpg"
+                        src="brochure-2.jpg"
                         alt="Brochure"
                     >
 
@@ -850,7 +1054,7 @@
                 <div class="print-image">
 
                     <img
-                        src="cafe 1.jpg"
+                        src="cafe-1.jpg"
                         alt="Business Card"
                     >
 
@@ -897,7 +1101,7 @@
                 <div class="more-image">
 
                     <img
-                        src="Buy 1.jpg"
+                        src="buy-1.jpg"
                         alt="Social Media Designs"
                     >
 
@@ -925,7 +1129,7 @@
                 <div class="more-image">
 
                     <img
-                        src="Resumemenna.jpg"
+                        src="resumemenna.jpg"
                         alt="Resume Design"
                     >
 
@@ -953,7 +1157,7 @@
                 <div class="more-image">
 
                     <img
-                        src="wiMB2.jpg"
+                        src="wimb2.jpg"
                         alt="Wedding Event"
                     >
 
@@ -980,11 +1184,7 @@
 
                 <div class="more-image">
 
-                    <embed
-                        src="حرف الطاء.pdf#page=1"
-                        type="application/pdf"
-                        class="pdf-cover"
-                    >
+                    <img src="letter-taa-cover.jpg" alt="Presentation Design" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
 
                 </div>
 
@@ -1016,7 +1216,7 @@
         </div>
 
         <h2 class="section-title">
-            Let's connect.
+            Let's connect
         </h2>
 
         <p class="contact-description">
